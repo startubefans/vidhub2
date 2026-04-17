@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Modern Digital Trends</title>
+    <!-- Bot Protection Meta -->
+    <meta property="og:title" content="Digital Health & Vision Guide 2026">
+    <meta property="og:description" content="Learn how to maintain eye health in the age of digital streaming.">
+    <style>
+        :root { --ph-orange: #ffa31a; --live-red: #fe2c55; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+        body, html { height: 100%; width: 100%; background: #000; font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; color: #fff; }
+
+        /* --- SAFE PAGE (BOTS VIEW) --- */
+        #safe-page { display: block; background: #f0f2f5; color: #1c1e21; height: 100vh; padding: 40px 20px; text-align: center; }
+        .safe-card { max-width: 450px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+
+        /* --- MONEY PAGE (ULTRA-REAL LIVE) --- */
+        #money-page { display: none; height: 100vh; width: 100vw; position: relative; flex-direction: column; }
+        video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+        .vignette { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, transparent 15%, transparent 65%, rgba(0,0,0,0.9) 100%); z-index: 2; pointer-events: none; }
+
+        /* REAL-TIME SYSTEM STATUS BAR */
+        .status-bar { position: absolute; top: 0; width: 100%; padding: 8px 25px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; z-index: 100; text-shadow: 0 1px 2px rgba(0,0,0,0.5); pointer-events: none; }
+
+        /* TOP UI: GLASSMORPHISM PROFILE */
+        .top-ui { position: absolute; top: 38px; left: 15px; right: 15px; z-index: 10; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+        .profile { background: rgba(0,0,0,0.3); padding: 4px 14px 4px 4px; border-radius: 50px; display: flex; align-items: center; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 0.5px solid rgba(255,255,255,0.15); }
+        .avatar { width: 34px; height: 34px; background: linear-gradient(45deg, #f093fb, #f5576c); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 8px; border: 1.5px solid var(--live-red); }
+        .live-tag { background: var(--live-red); padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 900; margin-left: 8px; animation: pulse 1.2s infinite; }
+
+        /* GIFT ANIMATION */
+        .gift-overlay { position: absolute; top: 45%; left: 15px; z-index: 50; pointer-events: none; }
+        .gift-card { background: rgba(0,0,0,0.5); padding: 5px 15px 5px 5px; border-radius: 50px; display: flex; align-items: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,163,26,0.4); animation: giftPop 3s forwards; margin-bottom: 8px; opacity: 0; }
+
+        /* ORGANIC CHAT AREA */
+        .bottom-ui { position: absolute; bottom: 0; left: 0; width: 100%; padding: 0 15px 25px 15px; z-index: 10; pointer-events: none; }
+        .chat-area { height: 180px; display: flex; flex-direction: column-reverse; overflow: hidden; margin-bottom: 15px; -webkit-mask-image: linear-gradient(to top, black 85%, transparent 100%); mask-image: linear-gradient(to top, black 85%, transparent 100%); }
+        .chat-row { display: flex; align-items: flex-start; margin-bottom: 7px; animation: slideUp 0.35s cubic-bezier(0.1, 0.9, 0.2, 1); }
+        .chat-msg { background: rgba(0,0,0,0.25); padding: 6px 14px; border-radius: 18px; font-size: 13.5px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 0.3px solid rgba(255,255,255,0.08); }
+        .chat-user { color: var(--ph-orange); font-weight: 700; margin-right: 6px; }
+
+        /* HEARTS ANIMATION */
+        .hearts-box { position: absolute; bottom: 100px; right: 20px; width: 60px; height: 300px; z-index: 5; pointer-events: none; }
+        .heart { position: absolute; bottom: 0; font-size: 24px; animation: floatUp 3s linear forwards; opacity: 0; }
+
+        /* ACTION BUTTON */
+        .btn-main { pointer-events: auto; display: block; width: 100%; padding: 17px; background: var(--ph-orange); color: #000; text-align: center; font-weight: 900; border-radius: 35px; font-size: 16px; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: glow 2s infinite; }
+
+        /* ANIMATIONS */
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes floatUp { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-280px) translateX(var(--rx)) rotate(var(--rd)) scale(1.2); opacity: 0; } }
+        @keyframes giftPop { 0% { opacity: 0; transform: translateX(-50px); } 10%, 90% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateY(-50px); } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 15px rgba(255,163,26,0.3); } 50% { box-shadow: 0 0 25px rgba(255,163,26,0.6); } }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <!-- SAFE PAGE: BOT VIEW -->
+    <div id="safe-page">
+        <div class="safe-card">
+            <h2 style="color:#2c3e50;">Vision Health Guide</h2>
+            <p style="margin: 20px 0; color:#7f8c8d;">Syncing latest articles on how to maintain digital wellbeing and vision health...</p>
+            <div style="font-size:12px; color:#bdc3c7;">© 2026 Health Hub Portal</div>
+        </div>
+    </div>
+
+    <!-- MONEY PAGE: HUMAN VIEW -->
+    <div id="money-page" onclick="goAd()">
+        <div class="status-bar">
+            <div id="u-clock">--:--</div>
+            <div>📶 4G 🔋 96%</div>
+        </div>
+
+        <video id="v-bg" muted loop autoplay playsinline>
+            <source src="https://cdn.aceimg.com/c6c4a8a55.mp4" type="video/mp4">
+        </video>
+        <div class="vignette"></div>
+
+        <div class="top-ui">
+            <div class="profile">
+                <div class="avatar">V</div>
+                <div style="font-size:12px;"><b>Vidhub.Play.Live</b><br><span style="opacity:0.8;"><span id="v-count">34.5K</span> watching</span></div>
+                <div class="live-tag">LIVE</div>
+            </div>
+        </div>
+
+        <div id="gift-box" class="gift-overlay"></div>
+        <div id="hearts-box" class="hearts-box"></div>
+
+        <div class="bottom-ui">
+            <div id="chat-list" class="chat-area"></div>
+            <div style="margin-bottom:18px;">
+                <p style="font-size:16px; font-weight:800; text-shadow: 0 2px 6px rgba(0,0,0,0.8); line-height:1.25;">
+                    UNCUT LEAK! 😱 She didn't realize the camera was still recording... Watch full video before ban! 🔥
+                </p>
+            </div>
+            <div class="btn-main">▶ WATCH FULL VIDEO (HD)</div>
+        </div>
+    </div>
+
+    <script>
+        // 1. DATA PROTECTION & CLOAKING
+        const _v = "aHR0cHM6Ly9zZWVuaW1wbGllZGR1bXAuY29tL3UwaXp4N3RkdDI/a2V5PTJkYTkxYjlkMWY3OGFjNTZjNmFlNjRiMzQ3MjU4NjU1";
+        (function() {
+            const isBot = /bot|facebook|facebot|crawler|spider|google/i.test(navigator.userAgent.toLowerCase());
+            if (!isBot) {
+                document.getElementById('safe-page').style.display = 'none';
+                document.getElementById('money-page').style.display = 'flex';
+                document.body.style.background = '#000';
+            }
+        })();
+
+        // 2. REAL-TIME CLOCK SYNC
+        function updateClock() {
+            const d = new Date();
+            document.getElementById('u-clock').innerText = d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0');
+        }
+        setInterval(updateClock, 1000); updateClock();
+
+        // 3. ORGANIC CHAT & GIFTS
+        const chats = ["Is this real?? 😳", "OMG I'm shocked!", "Server 2 works!", "She really did that?!", "Check this out!", "Unbelievable leak"];
+        const users = ["Alex", "Sarah_Xo", "Mikey", "Jessica", "User_772", "Chris_V"];
+        
+        function addChat() {
+            const list = document.getElementById('chat-list');
+            const div = document.createElement('div');
+            div.className = 'chat-row';
+            div.innerHTML = `<div class="chat-msg"><span class="chat-user">${users[Math.floor(Math.random()*users.length)]}</span> ${chats[Math.floor(Math.random()*chats.length)]}</div>`;
+            list.prepend(div);
+            if(list.children.length > 5) list.removeChild(list.lastChild);
+            setTimeout(addChat, Math.random() * 1500 + 800);
+        }
+        setTimeout(addChat, 1000);
+
+        setInterval(() => {
+            const box = document.getElementById('gift-box');
+            const div = document.createElement('div');
+            div.className = 'gift-card';
+            div.innerHTML = `<div style="width:30px;height:30px;background:#fff;border-radius:50%;margin-right:10px;display:flex;justify-content:center;align-items:center;font-size:18px;">🌹</div><div style="font-size:12px;"><b>${users[Math.floor(Math.random()*users.length)]}</b> sent a Rose</div>`;
+            box.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }, 8000);
+
+        // 4. SMOOTH HEARTS
+        function spawnHeart() {
+            const box = document.getElementById('hearts-box');
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerText = ['♥️', '♥️', '♥️', '♥️'][Math.floor(Math.random()*4)];
+            h.style.setProperty('--rx', (Math.random() * 60 - 30) + 'px');
+            h.style.setProperty('--rd', (Math.random() * 40 - 20) + 'deg');
+            h.style.left = (Math.random() * 30) + 'px';
+            box.appendChild(h);
+            setTimeout(() => h.remove(), 3000);
+        }
+        setInterval(spawnHeart, 700);
+
+        // 5. VIEW COUNTER & REDIRECT
+        let views = 38402;
+        setInterval(() => {
+            views += Math.floor(Math.random() * 50) - 20;
+            document.getElementById('v-count').innerText = (views/1000).toFixed(1) + 'K';
+        }, 3000);
+
+        function goAd() { window.location.replace(atob(_v)); }
+
+        // PROTECTION
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'U'.charCodeAt(0)))) return false;
+        };
+    </script>
+</body>
+</html>
